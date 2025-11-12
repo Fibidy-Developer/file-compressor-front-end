@@ -1,0 +1,1289 @@
+================================================
+COLLECTED FILES - Wed, Nov 12, 2025  1:53:52 PM
+Project: file-compressor-frontend
+================================================
+
+Folder Structure:
+================================================
+src/app/globals.css
+src/app/layout.tsx
+src/app/page.tsx
+src/components/ImageCompressor.tsx
+src/components/PdfCompressor.tsx
+src/components/ui/button.tsx
+src/components/ui/card.tsx
+src/components/ui/progress.tsx
+src/components/ui/tabs.tsx
+src/lib/api.ts
+src/lib/utils.ts
+src/types/index.ts
+
+================================================
+
+
+// ==================== app/layout.tsx ====================
+// ==================== src/app/layout.tsx ====================
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "File Compressor - Free Image & PDF Compression",
+  description: "Compress images (JPEG, PNG, WebP) and PDF documents online. Fast, secure, and free. Reduce file sizes up to 88% without quality loss.",
+  keywords: ["compress", "image", "pdf", "compressor", "free", "online"],
+  authors: [{ name: "Your Name" }],
+  openGraph: {
+    title: "File Compressor - Free Image & PDF Compression",
+    description: "Compress your files easily. Fast, secure, and free.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className={inter.className}>
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+          {children}
+        </div>
+      </body>
+    </html>
+  );
+}
+
+// ==================== app/page.tsx ====================
+// ==================== src/app/page.tsx ====================
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import ImageCompressor from "@/components/ImageCompressor";
+import PdfCompressor from "@/components/PdfCompressor";
+import { FileImage, FileText, Zap, Shield, Layers } from "lucide-react";
+
+export default function Home() {
+  return (
+    <main className="min-h-screen">
+      <div className="container mx-auto px-4 py-12">
+        <div className="max-w-4xl mx-auto space-y-8">
+          {/* Header */}
+          <div className="text-center space-y-4">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="p-3 bg-primary/10 rounded-xl">
+                <Layers className="h-8 w-8 text-primary" />
+              </div>
+            </div>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-slate-100 dark:to-slate-300">
+              File Compressor
+            </h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Compress your images and PDF documents easily. Free, fast, and secure.
+              <br />
+              <span className="text-sm">All processing happens on our server.</span>
+            </p>
+          </div>
+
+          {/* Tabs */}
+          <Tabs defaultValue="pdf" className="w-full">
+            <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 h-12">
+              <TabsTrigger value="pdf" className="flex items-center gap-2 text-base">
+                <FileText className="h-5 w-5" />
+                PDF
+              </TabsTrigger>
+              <TabsTrigger value="image" className="flex items-center gap-2 text-base">
+                <FileImage className="h-5 w-5" />
+                Image
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="pdf" className="mt-6">
+              <PdfCompressor />
+            </TabsContent>
+
+            <TabsContent value="image" className="mt-6">
+              <ImageCompressor />
+            </TabsContent>
+          </Tabs>
+
+          {/* Features */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8">
+            <div className="text-center space-y-3 p-6 rounded-lg bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm border border-slate-200 dark:border-slate-700">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+                <FileImage className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="font-semibold text-lg">Multiple Formats</h3>
+              <p className="text-sm text-muted-foreground">
+                Support for JPEG, PNG, WebP images and PDF documents with 3 quality levels
+              </p>
+            </div>
+
+            <div className="text-center space-y-3 p-6 rounded-lg bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm border border-slate-200 dark:border-slate-700">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+                <Zap className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="font-semibold text-lg">Fast Processing</h3>
+              <p className="text-sm text-muted-foreground">
+                Quick compression with optimized algorithms. Reduce file sizes up to 88%
+              </p>
+            </div>
+
+            <div className="text-center space-y-3 p-6 rounded-lg bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm border border-slate-200 dark:border-slate-700">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+                <Shield className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="font-semibold text-lg">Secure & Private</h3>
+              <p className="text-sm text-muted-foreground">
+                Files are processed securely and automatically deleted after compression
+              </p>
+            </div>
+          </div>
+
+          {/* Footer */}
+          <footer className="text-center text-sm text-muted-foreground pt-8 border-t space-y-2">
+            <p className="font-medium">
+              Built with Next.js 14, NestJS, Sharp, Ghostscript & pdf-lib
+            </p>
+            <p className="text-xs">
+              © 2025 File Compressor. All rights reserved.
+            </p>
+          </footer>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+
+// ==================== components/ImageCompressor.tsx ====================
+// ==================== src/components/ImageCompressor.tsx ====================
+"use client";
+
+import { useState, useCallback } from "react";
+import { useDropzone } from "react-dropzone";
+import { Upload, Download, Image as ImageIcon, Loader2, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { compressImage, CompressionInfo } from "@/lib/api";
+import { formatBytes } from "@/lib/utils";
+
+export default function ImageCompressor() {
+  const [file, setFile] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string>("");
+  const [quality, setQuality] = useState(80);
+  const [format, setFormat] = useState<string>("original");
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<CompressionInfo | null>(null);
+  const [downloadUrl, setDownloadUrl] = useState<string>("");
+
+  const onDrop = useCallback((acceptedFiles: File[]) => {
+    const selectedFile = acceptedFiles[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+      setResult(null);
+      setDownloadUrl("");
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        setPreview(reader.result as string);
+      };
+      reader.readAsDataURL(selectedFile);
+    }
+  }, []);
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    onDrop,
+    accept: {
+      "image/jpeg": [".jpg", ".jpeg"],
+      "image/png": [".png"],
+      "image/webp": [".webp"],
+    },
+    maxFiles: 1,
+    maxSize: 10 * 1024 * 1024,
+  });
+
+  const handleCompress = async () => {
+    if (!file) return;
+
+    setLoading(true);
+    try {
+      const formatToUse = format === "original" ? undefined : format;
+      const { blob, info } = await compressImage(file, quality, formatToUse);
+
+      setResult(info);
+      const url = URL.createObjectURL(blob);
+      setDownloadUrl(url);
+    } catch (error) {
+      console.error("Compression failed:", error);
+      alert("Compression failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDownload = () => {
+    if (!downloadUrl) return;
+
+    const a = document.createElement("a");
+    a.href = downloadUrl;
+    a.download = `compressed-q${quality}.${result?.format || "jpg"}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  const resetForm = () => {
+    setFile(null);
+    setPreview("");
+    setResult(null);
+    setDownloadUrl("");
+    setQuality(80);
+    setFormat("original");
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  };
+
+  return (
+    <Card className="w-full">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <ImageIcon className="h-6 w-6" />
+          Image Compressor
+        </CardTitle>
+        <CardDescription>
+          Compress JPEG, PNG, or WebP images up to 10MB
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {!file ? (
+          <div
+            {...getRootProps()}
+            className={`border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-all ${isDragActive
+              ? "border-primary bg-primary/5 scale-105"
+              : "border-muted-foreground/25 hover:border-primary/50 hover:bg-primary/5"
+              }`}
+          >
+            <input {...getInputProps()} />
+            <Upload className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
+            <p className="text-lg font-medium mb-2">
+              {isDragActive
+                ? "Drop your image here"
+                : "Drag & drop an image here"}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              or click to browse • Max 10MB
+            </p>
+            <div className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+              <span className="px-2 py-1 bg-muted rounded">JPEG</span>
+              <span className="px-2 py-1 bg-muted rounded">PNG</span>
+              <span className="px-2 py-1 bg-muted rounded">WebP</span>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {/* Preview */}
+            {preview && (
+              <div className="relative aspect-video w-full overflow-hidden rounded-lg border bg-muted">
+                <img
+                  src={preview}
+                  alt="Preview"
+                  className="object-contain w-full h-full"
+                />
+                <Button
+                  onClick={resetForm}
+                  variant="destructive"
+                  size="icon"
+                  className="absolute top-2 right-2"
+                  disabled={loading}
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
+
+            {/* Settings */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium flex items-center justify-between">
+                  <span>Quality: {quality}%</span>
+                  <span className="text-xs text-muted-foreground">
+                    {quality < 50 ? "Aggressive" : quality < 80 ? "Moderate" : "Light"}
+                  </span>
+                </label>
+                <input
+                  type="range"
+                  min="1"
+                  max="100"
+                  value={quality}
+                  onChange={(e) => setQuality(parseInt(e.target.value))}
+                  className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
+                  disabled={loading}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Output Format</label>
+                <select
+                  value={format}
+                  onChange={(e) => setFormat(e.target.value)}
+                  className="w-full h-10 px-3 rounded-md border border-input bg-background text-sm"
+                  disabled={loading}
+                >
+                  <option value="original">Keep Original</option>
+                  <option value="jpeg">Convert to JPEG</option>
+                  <option value="png">Convert to PNG</option>
+                  <option value="webp">Convert to WebP</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Results */}
+            {result && (
+              <div className="space-y-3 p-4 bg-muted rounded-lg border-2 border-green-500/20">
+                <h4 className="font-semibold text-sm flex items-center gap-2">
+                  <span className="text-green-600 dark:text-green-400">✓</span>
+                  Compression Results
+                </h4>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Original:</span>
+                    <span className="font-medium">
+                      {formatBytes(result.originalSize)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Compressed:</span>
+                    <span className="font-medium">
+                      {formatBytes(result.compressedSize)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-sm pt-2 border-t">
+                    <span className="text-muted-foreground font-medium">
+                      You saved:
+                    </span>
+                    <span className="font-bold text-green-600 dark:text-green-400">
+                      {formatBytes(result.savedBytes)} ({result.compressionRatio})
+                    </span>
+                  </div>
+                </div>
+                <Progress
+                  value={parseFloat(result.compressionRatio)}
+                  className="h-2"
+                />
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="flex gap-2">
+              {!result ? (
+                <>
+                  <Button
+                    onClick={handleCompress}
+                    disabled={loading}
+                    className="flex-1"
+                    size="lg"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Compressing...
+                      </>
+                    ) : (
+                      "🚀 Compress Image"
+                    )}
+                  </Button>
+                  <Button
+                    onClick={resetForm}
+                    variant="outline"
+                    disabled={loading}
+                    size="lg"
+                  >
+                    Cancel
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button onClick={handleDownload} className="flex-1" size="lg">
+                    <Download className="mr-2 h-4 w-4" />
+                    Download
+                  </Button>
+                  <Button onClick={resetForm} variant="outline" size="lg">
+                    Compress Another
+                  </Button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+// ==================== components/PdfCompressor.tsx ====================
+"use client";
+
+import { useState, useCallback } from "react";
+import { useDropzone } from "react-dropzone";
+import {
+  Upload,
+  Download,
+  FileText,
+  Loader2,
+  Info,
+  Smartphone,
+  Mail,
+  Printer,
+  CheckCircle2,
+  X
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { compressPdf, CompressionInfo } from "@/lib/api";
+import { formatBytes } from "@/lib/utils";
+
+export default function PdfCompressor() {
+  const [file, setFile] = useState<File | null>(null);
+  const [quality, setQuality] = useState<"low" | "medium" | "high">("medium");
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<CompressionInfo | null>(null);
+  const [downloadUrl, setDownloadUrl] = useState<string>("");
+
+  const qualityOptions = [
+    {
+      value: "low" as const,
+      label: "Low",
+      dpi: "72 DPI",
+      description: "Smallest file size",
+      useCase: "Quick sharing, web preview only",
+      icon: Smartphone,
+      compression: "~88%",
+      color: "text-blue-600 dark:text-blue-400",
+      bgColor: "bg-blue-50 dark:bg-blue-950/30",
+      borderColor: "border-blue-200 dark:border-blue-800",
+    },
+    {
+      value: "medium" as const,
+      label: "Medium",
+      dpi: "100 DPI",
+      description: "Balanced quality",
+      useCase: "Email attachments, general use",
+      icon: Mail,
+      compression: "~80%",
+      recommended: true,
+      color: "text-green-600 dark:text-green-400",
+      bgColor: "bg-green-50 dark:bg-green-950/30",
+      borderColor: "border-green-200 dark:border-green-800",
+    },
+    {
+      value: "high" as const,
+      label: "High",
+      dpi: "150 DPI",
+      description: "Best quality",
+      useCase: "Print documents, archival",
+      icon: Printer,
+      compression: "~0-30%",
+      color: "text-purple-600 dark:text-purple-400",
+      bgColor: "bg-purple-50 dark:bg-purple-950/30",
+      borderColor: "border-purple-200 dark:border-purple-800",
+    },
+  ];
+
+  const onDrop = useCallback((acceptedFiles: File[]) => {
+    const selectedFile = acceptedFiles[0];
+    if (selectedFile) {
+      setFile(selectedFile);
+      setResult(null);
+      setDownloadUrl("");
+    }
+  }, []);
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    onDrop,
+    accept: {
+      "application/pdf": [".pdf"],
+    },
+    maxFiles: 1,
+    maxSize: 20 * 1024 * 1024,
+  });
+
+  const handleCompress = async () => {
+    if (!file) return;
+
+    setLoading(true);
+    try {
+      const { blob, info } = await compressPdf(file, quality);
+
+      setResult(info);
+      const url = URL.createObjectURL(blob);
+      setDownloadUrl(url);
+    } catch (error) {
+      console.error("Compression failed:", error);
+      alert("Compression failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDownload = () => {
+    if (!downloadUrl) return;
+
+    const a = document.createElement("a");
+    a.href = downloadUrl;
+    a.download = `compressed-${quality}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  const resetForm = () => {
+    setFile(null);
+    setResult(null);
+    setDownloadUrl("");
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  };
+
+  const selectedOption = qualityOptions.find((opt) => opt.value === quality);
+
+  return (
+    <Card className="w-full">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <FileText className="h-6 w-6" />
+          PDF Compressor
+        </CardTitle>
+        <CardDescription>
+          Compress PDF documents up to 20MB with 3 quality levels
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {!file ? (
+          <div
+            {...getRootProps()}
+            className={`border-2 border-dashed rounded-lg p-12 text-center cursor-pointer transition-all ${isDragActive
+              ? "border-primary bg-primary/5 scale-105"
+              : "border-muted-foreground/25 hover:border-primary/50 hover:bg-primary/5"
+              }`}
+          >
+            <input {...getInputProps()} />
+            <Upload className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
+            <p className="text-lg font-medium mb-2">
+              {isDragActive ? "Drop your PDF here" : "Drag & drop a PDF here"}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              or click to browse • Max 20MB
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {/* File Info */}
+            <div className="flex items-center gap-3 p-4 bg-muted rounded-lg relative">
+              <FileText className="h-8 w-8 text-muted-foreground flex-shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="font-medium truncate">{file.name}</p>
+                <p className="text-sm text-muted-foreground">
+                  {formatBytes(file.size)}
+                </p>
+              </div>
+              {!loading && !result && (
+                <Button
+                  onClick={resetForm}
+                  variant="ghost"
+                  size="icon"
+                  className="flex-shrink-0"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              )}
+            </div>
+
+            {/* Quality Options */}
+            <div>
+              <label className="text-sm font-medium mb-3 flex items-center gap-2">
+                <span>⚙️ Compression Quality</span>
+                <div className="relative group">
+                  <Info className="h-4 w-4 text-muted-foreground cursor-help" />
+                  <div className="absolute left-0 top-6 w-64 p-2 bg-popover text-popover-foreground text-xs rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10 border">
+                    Choose based on your needs. Lower quality = smaller file size.
+                  </div>
+                </div>
+              </label>
+
+              <div className="space-y-3">
+                {qualityOptions.map((option) => {
+                  const Icon = option.icon;
+                  const isSelected = quality === option.value;
+
+                  return (
+                    <div
+                      key={option.value}
+                      onClick={() => !loading && setQuality(option.value)}
+                      className={`relative p-4 rounded-lg border-2 transition-all cursor-pointer ${isSelected
+                        ? `${option.borderColor} ${option.bgColor}`
+                        : "border-muted hover:border-primary/50"
+                        } ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
+                    >
+                      <div className="flex items-start gap-3">
+                        {/* Radio */}
+                        <div className="pt-1">
+                          <div
+                            className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected
+                              ? "border-primary"
+                              : "border-muted-foreground"
+                              }`}
+                          >
+                            {isSelected && (
+                              <div className="w-3 h-3 rounded-full bg-primary" />
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Icon */}
+                        <div className={`pt-0.5 ${option.color}`}>
+                          <Icon className="h-6 w-6" />
+                        </div>
+
+                        {/* Content */}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1 flex-wrap">
+                            <h4 className="font-semibold text-base">
+                              {option.label}
+                            </h4>
+                            <span className="text-xs text-muted-foreground">
+                              ({option.dpi})
+                            </span>
+                            {option.recommended && (
+                              <span className="text-xs bg-primary text-primary-foreground px-2 py-0.5 rounded-full font-medium">
+                                Recommended
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-sm text-muted-foreground mb-2">
+                            {option.description}
+                          </p>
+                          <div className="flex flex-wrap gap-2 text-xs">
+                            <span className="inline-flex items-center gap-1 bg-muted px-2 py-1 rounded">
+                              <span className="font-medium">Best for:</span>
+                              {option.useCase}
+                            </span>
+                            <span className={`inline-flex items-center gap-1 ${option.bgColor} ${option.color} px-2 py-1 rounded`}>
+                              <span className="font-medium">Save:</span>
+                              {option.compression}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Results */}
+            {result && (
+              <div className="space-y-3 p-4 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 rounded-lg border-2 border-green-500/30">
+                <h4 className="font-semibold text-sm flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-green-600 dark:text-green-400" />
+                  Compression Results
+                </h4>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Original:</span>
+                    <span className="font-medium">
+                      {formatBytes(Number(result.originalSize) || 0)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Compressed:</span>
+                    <span className="font-medium">
+                      {formatBytes(Number(result.compressedSize) || 0)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Pages:</span>
+                    <span className="font-medium">{Number(result.pageCount) || 0}</span>
+                  </div>
+                  <div className="flex justify-between text-sm pt-2 border-t border-green-500/20">
+                    <span className="text-muted-foreground font-medium">
+                      You saved:
+                    </span>
+                    <span className="font-bold text-green-600 dark:text-green-400">
+                      {formatBytes(Number(result.savedBytes) || 0)} ({result.compressionRatio || '0%'})
+                    </span>
+                  </div>
+                </div>
+                <Progress
+                  value={parseFloat(result.compressionRatio || '0')}
+                  className="h-2"
+                />
+              </div>
+            )}
+
+            {/* Actions */}
+            <div className="flex gap-2">
+              {!result ? (
+                <>
+                  <Button
+                    onClick={handleCompress}
+                    disabled={loading}
+                    className="flex-1"
+                    size="lg"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Compressing...
+                      </>
+                    ) : (
+                      <>
+                        {selectedOption && <selectedOption.icon className="mr-2 h-4 w-4" />}
+                        Compress PDF ({quality})
+                      </>
+                    )}
+                  </Button>
+                  <Button
+                    onClick={resetForm}
+                    variant="outline"
+                    disabled={loading}
+                    size="lg"
+                  >
+                    Cancel
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button onClick={handleDownload} className="flex-1" size="lg">
+                    <Download className="mr-2 h-4 w-4" />
+                    Download Compressed PDF
+                  </Button>
+                  <Button onClick={resetForm} variant="outline" size="lg">
+                    Compress Another
+                  </Button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+// ==================== components/ui/button.tsx ====================
+import * as React from "react"
+import { Slot } from "@radix-ui/react-slot"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { cn } from "@/lib/utils"
+
+const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        destructive:
+          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
+        outline:
+          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost:
+          "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default: "h-9 px-4 py-2 has-[>svg]:px-3",
+        sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
+        lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
+        icon: "size-9",
+        "icon-sm": "size-8",
+        "icon-lg": "size-10",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
+
+function Button({
+  className,
+  variant,
+  size,
+  asChild = false,
+  ...props
+}: React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean
+  }) {
+  const Comp = asChild ? Slot : "button"
+
+  return (
+    <Comp
+      data-slot="button"
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
+}
+
+export { Button, buttonVariants }
+
+
+// ==================== components/ui/card.tsx ====================
+import * as React from "react"
+
+import { cn } from "@/lib/utils"
+
+function Card({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card"
+      className={cn(
+        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-header"
+      className={cn(
+        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-title"
+      className={cn("leading-none font-semibold", className)}
+      {...props}
+    />
+  )
+}
+
+function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-description"
+      className={cn("text-muted-foreground text-sm", className)}
+      {...props}
+    />
+  )
+}
+
+function CardAction({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-action"
+      className={cn(
+        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-content"
+      className={cn("px-6", className)}
+      {...props}
+    />
+  )
+}
+
+function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-footer"
+      className={cn("flex items-center px-6 [.border-t]:pt-6", className)}
+      {...props}
+    />
+  )
+}
+
+export {
+  Card,
+  CardHeader,
+  CardFooter,
+  CardTitle,
+  CardAction,
+  CardDescription,
+  CardContent,
+}
+
+
+// ==================== components/ui/progress.tsx ====================
+"use client"
+
+import * as React from "react"
+import * as ProgressPrimitive from "@radix-ui/react-progress"
+
+import { cn } from "@/lib/utils"
+
+function Progress({
+  className,
+  value,
+  ...props
+}: React.ComponentProps<typeof ProgressPrimitive.Root>) {
+  return (
+    <ProgressPrimitive.Root
+      data-slot="progress"
+      className={cn(
+        "bg-primary/20 relative h-2 w-full overflow-hidden rounded-full",
+        className
+      )}
+      {...props}
+    >
+      <ProgressPrimitive.Indicator
+        data-slot="progress-indicator"
+        className="bg-primary h-full w-full flex-1 transition-all"
+        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
+      />
+    </ProgressPrimitive.Root>
+  )
+}
+
+export { Progress }
+
+
+// ==================== components/ui/tabs.tsx ====================
+"use client"
+
+import * as React from "react"
+import * as TabsPrimitive from "@radix-ui/react-tabs"
+
+import { cn } from "@/lib/utils"
+
+function Tabs({
+  className,
+  ...props
+}: React.ComponentProps<typeof TabsPrimitive.Root>) {
+  return (
+    <TabsPrimitive.Root
+      data-slot="tabs"
+      className={cn("flex flex-col gap-2", className)}
+      {...props}
+    />
+  )
+}
+
+function TabsList({
+  className,
+  ...props
+}: React.ComponentProps<typeof TabsPrimitive.List>) {
+  return (
+    <TabsPrimitive.List
+      data-slot="tabs-list"
+      className={cn(
+        "bg-muted text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-lg p-[3px]",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function TabsTrigger({
+  className,
+  ...props
+}: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+  return (
+    <TabsPrimitive.Trigger
+      data-slot="tabs-trigger"
+      className={cn(
+        "data-[state=active]:bg-background dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-foreground dark:text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:shadow-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function TabsContent({
+  className,
+  ...props
+}: React.ComponentProps<typeof TabsPrimitive.Content>) {
+  return (
+    <TabsPrimitive.Content
+      data-slot="tabs-content"
+      className={cn("flex-1 outline-none", className)}
+      {...props}
+    />
+  )
+}
+
+export { Tabs, TabsList, TabsTrigger, TabsContent }
+
+
+// ==================== lib/api.ts ====================
+import axios from "axios";
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+export const api = axios.create({
+  baseURL: API_BASE_URL,
+  timeout: 30000,
+});
+
+export interface CompressionInfo {
+  originalSize: number;
+  compressedSize: number;
+  compressionRatio: string;
+  format?: string;
+  pageCount?: number;
+  savedBytes: number;
+}
+
+export const compressImage = async (
+  file: File,
+  quality: number = 80,
+  format?: string
+): Promise<{ blob: Blob; info: CompressionInfo }> => {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const params = new URLSearchParams();
+  params.append("quality", quality.toString());
+  if (format && format !== "original") {
+    params.append("format", format);
+  }
+
+  const response = await api.post(
+    `/api/compress/image?${params.toString()}`,
+    formData,
+    {
+      responseType: "blob",
+    }
+  );
+
+  const info: CompressionInfo = {
+    originalSize: parseInt(response.headers["x-original-size"]),
+    compressedSize: parseInt(response.headers["x-compressed-size"]),
+    compressionRatio: response.headers["x-compression-ratio"],
+    format: response.headers["content-type"]?.split("/")[1],
+    savedBytes: parseInt(response.headers["x-saved-bytes"]),
+  };
+
+  return { blob: response.data, info };
+};
+
+export const compressPdf = async (
+  file: File,
+  quality: "low" | "medium" | "high" = "medium"
+): Promise<{ blob: Blob; info: CompressionInfo }> => {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const params = new URLSearchParams();
+  params.append("quality", quality);
+
+  const response = await api.post(
+    `/api/compress/pdf?${params.toString()}`,
+    formData,
+    {
+      responseType: "blob",
+    }
+  );
+
+  const info: CompressionInfo = {
+    originalSize: parseInt(response.headers["x-original-size"]),
+    compressedSize: parseInt(response.headers["x-compressed-size"]),
+    compressionRatio: response.headers["x-compression-ratio"],
+    pageCount: parseInt(response.headers["x-page-count"]),
+    savedBytes: parseInt(response.headers["x-saved-bytes"]),
+  };
+
+  return { blob: response.data, info };
+};
+
+// ==================== lib/utils.ts ====================
+// ==================== src/lib/utils.ts ====================
+import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export function formatBytes(bytes: number, decimals = 2) {
+  if (bytes === 0) return "0 Bytes";
+  const k = 1024;
+  const dm = decimals < 0 ? 0 : decimals;
+  const sizes = ["Bytes", "KB", "MB", "GB"];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + " " + sizes[i];
+}
+
+// ==================== types/index.ts ====================
+// ==================== src/types/index.ts ====================
+export interface FileWithPreview extends File {
+  preview?: string;
+}
+
+export interface CompressionResult {
+  file: File;
+  originalSize: number;
+  compressedSize: number;
+  compressionRatio: string;
+  savedBytes: number;
+  downloadUrl: string;
+}
+
+// ==================== app/globals.css ====================
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+
+================================================
+END OF COLLECTION - Total files: 12
+================================================
